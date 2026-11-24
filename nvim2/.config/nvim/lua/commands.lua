@@ -93,3 +93,37 @@ vim.api.nvim_create_user_command('RenderMermaid', function()
         end)
     end)
 end, { range = true, desc = 'Render visually selected Mermaid text and open the image' })
+
+vim.api.nvim_create_user_command('Reveal', function()
+    local path = vim.fn.expand('%:p')
+    if path == '' or not vim.uv.fs_stat(path) then
+        vim.notify('Error: Current buffer is not a file on disk.', vim.log.levels.WARN)
+        return
+    end
+
+    if vim.fn.has('mac') == 1 then
+        vim.system({ 'open', '-R', path })
+    elseif vim.fn.has('win32') == 1 then
+        vim.system({ 'explorer', '/select,' .. path:gsub('/', '\\') })
+    elseif vim.fn.executable('dbus-send') ~= 1 then
+        vim.ui.open(vim.fs.dirname(path))
+    else
+        -- Ask the file manager to highlight the file, otherwise just open its directory
+        vim.system({
+            'dbus-send',
+            '--session',
+            '--dest=org.freedesktop.FileManager1',
+            '--type=method_call',
+            '/org/freedesktop/FileManager1',
+            'org.freedesktop.FileManager1.ShowItems',
+            'array:string:' .. vim.uri_from_fname(path),
+            'string:',
+        }, {}, function(obj)
+            if obj.code ~= 0 then
+                vim.schedule(function()
+                    vim.ui.open(vim.fs.dirname(path))
+                end)
+            end
+        end)
+    end
+end, { desc = 'Reveal the current file in the system file explorer' })

@@ -10,20 +10,23 @@ fi
 
 fpath=("$HOME/.docker/completions" $fpath)
 
-autoload -Uz compinit
-if [[ -n ${ZDOTDIR}/.zcompdump(#qN.mh+24) ]]; then
-  compinit
-else
-  compinit -C
-fi
-
-if type kubectl &>/dev/null; then
-  source <(kubectl completion zsh)
+if command -v kubectl >/dev/null 2>&1 && [ ! -f ~/.zfunc/_kubectl ]; then
+  kubectl completion zsh > ~/.zfunc/_kubectl
 fi
 
 if command -v xcodes >/dev/null 2>&1 && [ ! -f ~/.zfunc/_xcodes ]; then
   xcodes --generate-completion-script > ~/.zfunc/_xcodes
 fi
+
+autoload -Uz compinit
+zcompdump_stale=(${ZDOTDIR:-$HOME}/.zcompdump(N.mh+24))
+if (( ${#zcompdump_stale} )); then
+  compinit
+  touch ${ZDOTDIR:-$HOME}/.zcompdump
+else
+  compinit -C
+fi
+unset zcompdump_stale
 
 zinit cdreplay -q
 

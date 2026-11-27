@@ -36,6 +36,8 @@ export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 export PATH="/Library/Frameworks/Python.framework/Versions/3.12/bin:$PATH"
 
 # NVM
-export NVM_COMPLETION=true
+export NVM_LAZY_LOAD=true
+export NVM_NO_USE=true
 export NVM_SYMLINK_CURRENT="true"
+export PATH="$HOME/.nvm/current/bin:$PATH"
 

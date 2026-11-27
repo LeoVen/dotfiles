@@ -12,7 +12,7 @@ jsondiff() {
 }
 
 urlencode() {
-  python3 -c 'import urllib.parse, sys; print(urllib.parse.quote(sys.stdin.read().strip()))' <<< "$1"
+  python3 -c 'import urllib.parse, sys; s = sys.argv[1] if len(sys.argv) > 1 else sys.stdin.read(); print(urllib.parse.quote(s.strip()))' "$@"
 }
 
 cheat() {

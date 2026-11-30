@@ -47,3 +47,17 @@ Look for differences that change the number of occurrences of the specified `<st
 
 ---
 
+### Search added or deleted files in commits
+
+Search for commits
+
+    $ git log --all --diff-filter=AD --name-status --no-renames -- '**deployment-top**'
+
+*NOTE*: `--diff-filter=AD` keeps only commits that Added or Deleted a matching file
+*NOTE*: `--name-status` prints A or D next to each path.
+*NOTE*: `--no-renames` makes renames show up as a delete plus an add. Without it they appear as R and --diff-filter=AD drops them
+*NOTE*: `--all` searches every branch, not just the current one
+*MORE*: `man git-log`
+
+---
+

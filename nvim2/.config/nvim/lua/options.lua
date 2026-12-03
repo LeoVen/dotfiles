@@ -77,3 +77,5 @@ vim.o.conceallevel = 1
 vim.opt.hlsearch = true
 
 vim.opt.guicursor = 'a:block'
+
+vim.opt.spellfile = vim.fn.stdpath('config') .. '/spell/words.utf-8.add'
